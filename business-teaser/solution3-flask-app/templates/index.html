@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Teaser Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f2f5; color: #1a1a2e; min-height: 100vh;
+        }
+
+        .app-header {
+            background: #1a1a2e; color: #fff;
+            padding: 1.5rem 2rem; text-align: center;
+        }
+        .app-header h1 { font-size: 1.5rem; font-weight: 600; }
+        .app-header p { font-size: 0.85rem; color: #9ca3af; margin-top: 0.25rem; }
+
+        .container {
+            max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;
+        }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+
+        .form-panel {
+            background: #fff; border-radius: 10px; padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .form-panel h2 { font-size: 1.1rem; margin-bottom: 1.25rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block; font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.04em;
+            color: #6b7280; margin-bottom: 0.3rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.6rem 0.75rem;
+            border: 1px solid #d1d5db; border-radius: 6px;
+            font-size: 0.95rem; font-family: inherit; transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .btn-row { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+        .btn {
+            padding: 0.65rem 1.25rem; border: none; border-radius: 6px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
+        }
+        .btn-primary { background: #2563eb; color: #fff; flex: 1; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-secondary { background: #e5e7eb; color: #374151; }
+        .btn-secondary:hover { background: #d1d5db; }
+        .btn-copy { background: #059669; color: #fff; }
+        .btn-copy:hover { background: #047857; }
+
+        .preview-panel {
+            background: #fff; border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden;
+        }
+        .preview-bar {
+            background: #f9fafb; border-bottom: 1px solid #e5e7eb;
+            padding: 0.75rem 1.25rem; display: flex;
+            align-items: center; justify-content: space-between;
+        }
+        .preview-bar span {
+            font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280;
+        }
+        #preview-frame { width: 100%; min-height: 600px; border: none; }
+
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: #1a1a2e; color: #fff;
+            padding: 0.75rem 1.25rem; border-radius: 8px;
+            font-size: 0.9rem; opacity: 0; transform: translateY(10px);
+            transition: all 0.3s; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1>Business-for-Sale Teaser Generator</h1>
+    <p>Solution 3 &mdash; Flask web app with server-side rendering</p>
+</div>
+
+<div class="container">
+    <div class="form-panel">
+        <h2>Business Details</h2>
+        <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" id="bizName" placeholder="e.g. Acme Manufacturing Co.">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Industry</label>
+                <input type="text" id="industry" placeholder="e.g. SaaS / E-commerce">
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="location" placeholder="e.g. Austin, TX">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Annual Revenue</label>
+                <input type="text" id="revenue" placeholder="e.g. 2500000">
+            </div>
+            <div class="form-group">
+                <label>EBITDA</label>
+                <input type="text" id="ebitda" placeholder="e.g. 750000">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Asking Price</label>
+            <input type="text" id="askingPrice" placeholder="e.g. 3000000">
+        </div>
+        <div class="form-group">
+            <label>Brief Description</label>
+            <textarea id="description" placeholder="2-3 sentence overview of the business..."></textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-primary" onclick="generate()">Generate Teaser</button>
+            <button class="btn btn-copy" onclick="copyHTML()">Copy HTML</button>
+            <button class="btn btn-secondary" onclick="downloadHTML()">Download</button>
+        </div>
+    </div>
+
+    <div class="preview-panel">
+        <div class="preview-bar"><span>Live Preview</span></div>
+        <iframe id="preview-frame"></iframe>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    let lastHTML = '';
+
+    function getFormData() {
+        return {
+            name: document.getElementById('bizName').value,
+            industry: document.getElementById('industry').value,
+            location: document.getElementById('location').value,
+            revenue: document.getElementById('revenue').value,
+            ebitda: document.getElementById('ebitda').value,
+            askingPrice: document.getElementById('askingPrice').value,
+            description: document.getElementById('description').value,
+        };
+    }
+
+    async function generate() {
+        const resp = await fetch('/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(getFormData()),
+        });
+        const result = await resp.json();
+        lastHTML = result.html;
+        document.getElementById('preview-frame').srcdoc = lastHTML;
+        showToast('Teaser generated');
+    }
+
+    function copyHTML() {
+        if (!lastHTML) { showToast('Generate a teaser first'); return; }
+        navigator.clipboard.writeText(lastHTML).then(() => showToast('HTML copied to clipboard'));
+    }
+
+    function downloadHTML() {
+        if (!lastHTML) { showToast('Generate a teaser first'); return; }
+        const name = document.getElementById('bizName').value.trim() || 'teaser';
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const blob = new Blob([lastHTML], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = slug + '-teaser.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Downloading ' + a.download);
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+</script>
+</body>
+</html>

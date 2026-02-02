@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Teaser Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+            min-height: 100vh;
+        }
+
+        .app-header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+        .app-header h1 { font-size: 1.5rem; font-weight: 600; }
+        .app-header p { font-size: 0.85rem; color: #9ca3af; margin-top: 0.25rem; }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        /* --- Form Panel --- */
+        .form-panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .form-panel h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            color: #1a1a2e;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+            margin-bottom: 0.3rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .btn {
+            padding: 0.65rem 1.25rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary { background: #2563eb; color: #fff; flex: 1; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-secondary { background: #e5e7eb; color: #374151; }
+        .btn-secondary:hover { background: #d1d5db; }
+        .btn-copy { background: #059669; color: #fff; }
+        .btn-copy:hover { background: #047857; }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* --- Preview Panel --- */
+        .preview-panel {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .preview-panel .preview-bar {
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .preview-bar span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+        }
+        #preview-frame {
+            width: 100%;
+            min-height: 600px;
+            border: none;
+        }
+
+        /* --- Teaser Document Styles (inside iframe) --- */
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1>Business-for-Sale Teaser Generator</h1>
+    <p>Solution 1 &mdash; Single HTML file, zero dependencies</p>
+</div>
+
+<div class="container">
+    <!-- LEFT: Input Form -->
+    <div class="form-panel">
+        <h2>Business Details</h2>
+        <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" id="bizName" placeholder="e.g. Acme Manufacturing Co.">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Industry</label>
+                <input type="text" id="industry" placeholder="e.g. SaaS / E-commerce">
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="location" placeholder="e.g. Austin, TX">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Annual Revenue</label>
+                <input type="text" id="revenue" placeholder="e.g. 2500000">
+            </div>
+            <div class="form-group">
+                <label>EBITDA</label>
+                <input type="text" id="ebitda" placeholder="e.g. 750000">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Asking Price</label>
+            <input type="text" id="askingPrice" placeholder="e.g. 3000000">
+        </div>
+        <div class="form-group">
+            <label>Brief Description</label>
+            <textarea id="description" placeholder="2-3 sentence overview of the business, its strengths, and opportunity..."></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" onclick="generate()">Generate Teaser</button>
+            <button class="btn btn-copy" onclick="copyHTML()">Copy HTML</button>
+            <button class="btn btn-secondary" onclick="downloadHTML()">Download</button>
+        </div>
+    </div>
+
+    <!-- RIGHT: Live Preview -->
+    <div class="preview-panel">
+        <div class="preview-bar">
+            <span>Live Preview</span>
+        </div>
+        <iframe id="preview-frame"></iframe>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // Format number as USD currency
+    function fmtCurrency(val) {
+        const num = parseFloat(val.replace(/[^0-9.]/g, ''));
+        if (isNaN(num)) return val || '—';
+        return '$' + num.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    }
+
+    // Compute common multiples
+    function calcMultiple(price, metric) {
+        const p = parseFloat(price.replace(/[^0-9.]/g, ''));
+        const m = parseFloat(metric.replace(/[^0-9.]/g, ''));
+        if (isNaN(p) || isNaN(m) || m === 0) return '—';
+        return (p / m).toFixed(1) + 'x';
+    }
+
+    // Build the teaser HTML document
+    function buildTeaser() {
+        const name = document.getElementById('bizName').value.trim() || 'Business Name';
+        const industry = document.getElementById('industry').value.trim() || '—';
+        const location = document.getElementById('location').value.trim() || '—';
+        const revenue = document.getElementById('revenue').value.trim();
+        const ebitda = document.getElementById('ebitda').value.trim();
+        const askingPrice = document.getElementById('askingPrice').value.trim();
+        const desc = document.getElementById('description').value.trim() || 'No description provided.';
+
+        const revenueMultiple = calcMultiple(askingPrice, revenue);
+        const ebitdaMultiple = calcMultiple(askingPrice, ebitda);
+        const margin = (() => {
+            const r = parseFloat(revenue.replace(/[^0-9.]/g, ''));
+            const e = parseFloat(ebitda.replace(/[^0-9.]/g, ''));
+            if (isNaN(r) || isNaN(e) || r === 0) return '—';
+            return ((e / r) * 100).toFixed(1) + '%';
+        })();
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: #1e293b; background: #fff; }
+    .teaser { max-width: 720px; margin: 0 auto; padding: 2.5rem 2rem; }
+
+    .header { border-bottom: 3px solid #1e3a5f; padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
+    .confidential {
+        display: inline-block; background: #1e3a5f; color: #fff;
+        font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+        text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 3px;
+        margin-bottom: 0.75rem;
+    }
+    .header h1 { font-size: 1.6rem; font-weight: 700; color: #1e3a5f; line-height: 1.2; }
+    .header .subtitle { font-size: 0.9rem; color: #64748b; margin-top: 0.3rem; }
+
+    .overview { font-size: 0.95rem; line-height: 1.7; color: #334155; margin-bottom: 1.75rem; }
+
+    .kpi-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+        margin-bottom: 1.75rem;
+    }
+    .kpi {
+        background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+        padding: 1rem; text-align: center;
+    }
+    .kpi .label {
+        font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
+        color: #64748b; font-weight: 600; margin-bottom: 0.35rem;
+    }
+    .kpi .value { font-size: 1.15rem; font-weight: 700; color: #1e3a5f; }
+
+    .section-title {
+        font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 700; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 0.4rem; margin-bottom: 0.75rem; margin-top: 1.5rem;
+    }
+
+    .detail-table { width: 100%; font-size: 0.88rem; border-collapse: collapse; }
+    .detail-table td { padding: 0.5rem 0; }
+    .detail-table td:first-child { color: #64748b; width: 45%; }
+    .detail-table td:last-child { font-weight: 600; text-align: right; }
+    .detail-table tr + tr td { border-top: 1px solid #f1f5f9; }
+
+    .footer {
+        margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;
+        font-size: 0.75rem; color: #94a3b8; text-align: center; line-height: 1.6;
+    }
+</style>
+</head>
+<body>
+<div class="teaser">
+    <div class="header">
+        <div class="confidential">Confidential Investment Memorandum</div>
+        <h1>${escapeHtml(name)}</h1>
+        <div class="subtitle">${escapeHtml(industry)} &bull; ${escapeHtml(location)}</div>
+    </div>
+
+    <div class="overview">${escapeHtml(desc)}</div>
+
+    <div class="kpi-grid">
+        <div class="kpi">
+            <div class="label">Revenue</div>
+            <div class="value">${fmtCurrency(revenue)}</div>
+        </div>
+        <div class="kpi">
+            <div class="label">EBITDA</div>
+            <div class="value">${fmtCurrency(ebitda)}</div>
+        </div>
+        <div class="kpi">
+            <div class="label">Asking Price</div>
+            <div class="value">${fmtCurrency(askingPrice)}</div>
+        </div>
+    </div>
+
+    <div class="section-title">Valuation Metrics</div>
+    <table class="detail-table">
+        <tr><td>Revenue Multiple</td><td>${revenueMultiple}</td></tr>
+        <tr><td>EBITDA Multiple</td><td>${ebitdaMultiple}</td></tr>
+        <tr><td>EBITDA Margin</td><td>${margin}</td></tr>
+    </table>
+
+    <div class="section-title">Quick Facts</div>
+    <table class="detail-table">
+        <tr><td>Business Name</td><td>${escapeHtml(name)}</td></tr>
+        <tr><td>Industry</td><td>${escapeHtml(industry)}</td></tr>
+        <tr><td>Location</td><td>${escapeHtml(location)}</td></tr>
+    </table>
+
+    <div class="footer">
+        This document is confidential and intended solely for the use of the intended recipient.<br>
+        Prepared on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.
+    </div>
+</div>
+</body>
+</html>`;
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    let lastHTML = '';
+
+    function generate() {
+        lastHTML = buildTeaser();
+        const iframe = document.getElementById('preview-frame');
+        iframe.srcdoc = lastHTML;
+        showToast('Teaser generated');
+    }
+
+    function copyHTML() {
+        if (!lastHTML) generate();
+        navigator.clipboard.writeText(lastHTML).then(() => {
+            showToast('HTML copied to clipboard');
+        }).catch(() => {
+            // Fallback
+            const ta = document.createElement('textarea');
+            ta.value = lastHTML;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('HTML copied to clipboard');
+        });
+    }
+
+    function downloadHTML() {
+        if (!lastHTML) generate();
+        const name = document.getElementById('bizName').value.trim() || 'teaser';
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const blob = new Blob([lastHTML], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${slug}-teaser.html`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Downloading ' + a.download);
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // Generate on load with empty defaults for preview
+    window.addEventListener('DOMContentLoaded', generate);
+</script>
+
+</body>
+</html>
