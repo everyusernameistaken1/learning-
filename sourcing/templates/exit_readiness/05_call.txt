@@ -1,0 +1,6 @@
+CALL 3 of 7 -- voicemail drop if no answer
+
+Voicemail (under 20 seconds, number twice):
+  "{owner_name}, {broker_name} at {broker_firm}, {broker_phone}. I run
+   valuations for owners in {city} -- no cost, no obligation, and you keep it.
+   Takes me about a week once I have a P&L. {broker_phone}. Talk soon."

@@ -1,0 +1,21 @@
+Subject: {company} -- buyer looking in {city}
+
+{owner_name},
+
+I left you a voicemail yesterday. Short version: I'm working with a buyer
+looking for {buyer_criteria}, and {company} matches the profile.
+
+I'm not asking you to sell anything. I'd like 20 minutes to understand what
+you've built, so I can tell my client whether there's a fit. If there isn't,
+you've lost 20 minutes and gained a valuation benchmark.
+
+Everything is confidential. Nothing goes to the buyer without your written
+go-ahead.
+
+Worth a conversation?
+
+{broker_name}
+{broker_firm}
+{broker_phone}
+
+-- Reply "no thanks" and I'll take you off this list.

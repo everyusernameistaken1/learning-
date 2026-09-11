@@ -1,0 +1,11 @@
+CALL 2 of 7 -- different time of day
+
+  "Is {owner_name} in? {broker_name} calling -- I sent a note about a
+   valuation on {company}."
+
+Live:
+  "{owner_name}, quick one. You've run this {years_in_business} years. Do you
+   know what it's worth if you sold it this year? Most owners are off by half
+   in one direction or the other. I'll tell you for free."
+
+Then the four questions from touch 1. No voicemail on this touch.

@@ -1,0 +1,15 @@
+CALL 2 of 7 -- different time of day than touch 1
+
+If you reached the gatekeeper last time, ask by name now:
+  "Is {owner_name} around? {broker_name} calling -- I sent an email Tuesday
+   about a buyer looking in {city}. He'll know what it's about."
+
+If you get the owner:
+  "I'll be short. I called Tuesday about a buyer looking for
+   {buyer_criteria}. Did the email land, or did it go to spam like everything
+   else?"
+
+Then straight into the business questions from touch 1. Do not re-pitch. The
+second call works because it proves you're a person doing a job, not a blast.
+
+No answer -> no voicemail this time. Save the second voicemail for touch 5.

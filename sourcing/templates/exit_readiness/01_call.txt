@@ -1,0 +1,32 @@
+CALL 1 of 7 -- exit readiness, no buyer in hand
+
+Use this hook when you do NOT have a live registry buyer for this sector.
+It is honest on its own terms: you are not claiming a buyer exists.
+
+"{owner_name}? {broker_name} with {broker_firm}. I work with owners in
+{city} on what their business is worth and what it would take to be ready to
+sell it -- whether that's next year or in ten. I'm not calling to list
+anything. Do you have two minutes?"
+
+  1. You've been at this {years_in_business} years -- how did it start?
+  2. If you stepped away for 90 days, does it run?
+  3. Have you ever had it valued? By who, and when?
+  4. Is there family in the business, or a key employee who could take it?
+
+The ask:
+  "Most owners I talk to have a number in their head that has nothing to do
+   with what the market pays. I'll run an evaluation on your numbers and walk
+   you through it. No cost, no obligation, and you keep it. Worst case you
+   find out you're two years of cleanup away -- which is exactly the thing
+   you want to know early."
+
+Objections
+  "I'm not selling."
+     "Good -- this is cheaper and more useful when you're not. Is that never,
+      or not right now?"  -> get the horizon, always.
+  "What does it cost?"
+     "The evaluation is mine to give. I make money if you eventually hire me,
+      and you won't do that if the first thing I do is waste your time."
+  "My accountant handles that."
+     "Your accountant is telling you what it's worth for taxes. That's a
+      different number than what a buyer pays. Both are real."

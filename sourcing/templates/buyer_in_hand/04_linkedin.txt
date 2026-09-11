@@ -1,0 +1,8 @@
+LINKEDIN -- connection request, note under 300 characters
+
+{owner_name} -- I've called and emailed about a buyer client of mine looking
+for {buyer_criteria}. {company} fits the profile. Not a pitch to list your
+business, just a conversation. -- {broker_name}, {broker_firm}
+
+If already connected, send it as a message instead and add:
+"Happy to take a no. I'd just rather hear it from you than keep guessing."

@@ -1,0 +1,22 @@
+Subject: What {company} is worth -- and what it would take
+
+{owner_name},
+
+I left you a voicemail. I'm a business broker in {city}; I help owners of
+companies like yours figure out two things:
+
+  - what the business would actually sell for today, and
+  - what has to change before it sells for what you want.
+
+Those two answers are usually years apart, which is why the useful time to
+ask is long before you've decided anything.
+
+Give me a P&L and a tax return and I'll run a real evaluation -- the same one
+I'd run for a client -- and walk you through it. No cost, and it's yours
+whether or not we ever work together.
+
+{broker_name}
+{broker_firm}
+{broker_phone}
+
+-- Reply "no thanks" and I'll take you off this list.

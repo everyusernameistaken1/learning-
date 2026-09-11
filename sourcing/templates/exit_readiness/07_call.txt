@@ -1,0 +1,14 @@
+CALL 4 of 7 -- the disposition call
+
+  "{owner_name}, {broker_name}. I've left you a few messages about running a
+   valuation on {company}. I'm closing out my file -- I just want to close it
+   correctly. Is this a no, or a not yet?"
+
+Get the date. Then disposition the same day:
+  yes    -> financials request, evaluation, then the exit-readiness conversation
+  later  -> revisit date + the reason
+  no     -> 24-month revisit unless they ask you to stop
+  dnc    -> suppressed permanently
+
+The owner who says "call me after I turn 62" is worth more to you than the one
+who books a meeting today and ghosts. Write the date down.

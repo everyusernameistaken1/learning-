@@ -1,0 +1,20 @@
+CALL 4 of 7 -- the disposition call. Your job is to leave with an answer.
+
+  "{owner_name}, {broker_name}. I've tried you a few times about a buyer
+   looking for {buyer_criteria}. I'm going to close out my file either way
+   today -- I just don't want to close it wrong. Which is it: not interested,
+   or not yet?"
+
+Whatever they say, get the date:
+  "If I were going to call you once about this, when would that be? A year?
+   Two? After the season?"
+
+Then disposition it the same day:
+  yes    -> financials request, NDA, evaluation. Hand to the advisory side.
+  later  -> revisit date, and the reason, in the note field.
+  no     -> still gets a 24-month revisit unless they ask you to stop.
+  dnc    -> suppressed permanently. Honor it without argument.
+
+If no answer after this touch, disposition as 'later' with a 12-month revisit
+and a note saying never reached. Unworked numbers are not dead -- they are
+unanswered.

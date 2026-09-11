@@ -1,0 +1,13 @@
+CALL 3 of 7 -- voicemail drop if no answer
+
+Live:
+  "{owner_name}, {broker_name} with {broker_firm}. Last time I'll be a pest.
+   I have a buyer looking for {buyer_criteria}. I need to tell them yes or no
+   on {company}. Can you give me five minutes so I can give them an honest
+   answer?"
+
+Voicemail (under 20 seconds, phone number twice):
+  "{owner_name}, {broker_name}, {broker_firm}, {broker_phone}. I represent a
+   buyer looking for {buyer_criteria} and I'm trying to find out whether
+   {company} is a fit. Call me back and I'll take two minutes of your time --
+   {broker_phone}. Thanks."

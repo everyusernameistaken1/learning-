@@ -1,0 +1,6 @@
+LINKEDIN -- connection request, note under 300 characters
+
+{owner_name} -- {broker_name}, business broker in {city}. I've reached out
+about running a no-cost evaluation on {company}: what it's worth today and
+what would move that number. Useful years before you'd ever sell. Worth a
+short call?

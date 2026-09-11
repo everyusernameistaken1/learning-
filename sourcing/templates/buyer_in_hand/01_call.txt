@@ -1,0 +1,41 @@
+CALL 1 of 7 -- the reason for the call
+
+"{owner_name}? This is {broker_name} with {broker_firm}. I'll be quick and
+you can tell me to get lost. I'm working with a buyer looking for
+{buyer_criteria}. {company} fits what they described, so I wanted to hear
+about your business before I ruled you in or out. Are you the owner?"
+
+[pause -- let them talk. The call is about their company, not about selling.]
+
+Questions, in this order:
+  1. How long have you been running it? ({years_in_business} years on the license)
+  2. What do you actually do -- who are your customers, what industries?
+  3. Is it mostly you, or do you have people who run the day-to-day?
+  4. Roughly what does a year look like top-line?
+
+Only then:
+  "Here's why I called. I have a buyer with a specific mandate, and part of
+   my job is finding the owners they'll never see on a listing site. No
+   obligation and nothing gets shared with anybody without your say-so.
+   Would you be open to a 20-minute conversation to see whether it's a fit?"
+
+Objections
+  "I'm not selling."
+     "Understood -- most of the people I call aren't. Can I ask the follow-up:
+      is that never, or is that not right now? If there's a horizon, I'd rather
+      note it and call you when it's actually useful."
+     -> every answer here becomes a dated revisit. This is the point of the call.
+  "Who's the buyer?"
+     "I can't name them before an NDA, but I can tell you: {buyer_criteria}.
+      They're active and they're funded."
+  "What's it worth?"
+     "I'm not going to guess on a first call. If you'll share a P&L and a tax
+      return I'll run a real evaluation and you keep it either way."
+  "How did you get my number?"
+     "Your CCB license -- it's public record. That's the whole story."
+
+If it isn't a fit for the buyer, say so plainly and ask the horizon question
+anyway. A "call me in a year" from a buyer campaign is a sell-side prospect.
+
+Leave a voicemail if no answer -- do not skip it. Touch 1 is a call AND a
+voicemail; the email tomorrow references the voicemail.
